@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sumas y restas de números enteros</title>
+<title>Multiplicación y división de fracciones</title>
 
 <style>
 * {
@@ -15,87 +16,86 @@ body {
     font-family: Arial, sans-serif;
     background: #edf3fa;
     color: #172f50;
-    height: 100vh;
-    overflow: hidden;
+    min-height: 100vh;
 }
 
 .contenedor {
     width: 100%;
-    height: 100vh;
-    padding: 14px 25px;
+    min-height: 100vh;
+    padding: 18px 25px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-around;
+    gap: 14px;
     text-align: center;
 }
 
 h1 {
-    font-size: clamp(26px, 3vw, 42px);
-    margin: 0;
+    font-size: clamp(25px, 3vw, 40px);
+    margin: 5px;
 }
 
 h2 {
     font-size: clamp(19px, 2vw, 27px);
-    margin: 5px;
+    margin: 8px;
 }
 
 .suma {
-    font-size: clamp(32px, 4vw, 55px);
+    font-size: clamp(35px, 4vw, 55px);
     font-weight: bold;
-    margin: 5px;
+    margin: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.fraccion {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    line-height: 1.15;
+    margin: 0 5px;
+    font-size: 0.9em;
+}
+
+.numerador {
+    border-bottom: 2px solid currentColor;
+    padding: 0 9px 4px;
+    min-width: 35px;
+}
+
+.denominador {
+    padding: 4px 9px 0;
+}
+
+.operador {
+    display: inline-block;
+    padding: 0 5px;
 }
 
 .grupos {
     display: flex;
     justify-content: center;
-    align-items: flex-start;
+    align-items: center;
     gap: clamp(20px, 5vw, 75px);
     width: 100%;
+    flex-wrap: wrap;
 }
 
 .grupo {
     flex: 1;
-    min-width: 0;
+    min-width: 180px;
     text-align: center;
 }
 
 .etiqueta {
     font-size: clamp(17px, 1.8vw, 24px);
     font-weight: bold;
-    margin-bottom: 8px;
-}
-
-.circulos {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-content: center;
-    gap: 5px;
-    min-height: 65px;
-    max-height: 150px;
-    overflow: hidden;
-}
-
-.circulo {
-    width: clamp(22px, 2.5vw, 34px);
-    height: clamp(22px, 2.5vw, 34px);
-    border-radius: 50%;
-    flex-shrink: 0;
-}
-
-.rojo {
-    background: #e53935;
-}
-
-.azul {
-    background: #2878d0;
-}
-
-.cero {
-    font-size: clamp(19px, 2vw, 26px);
-    color: #52657b;
-    font-weight: normal;
+    margin-bottom: 12px;
 }
 
 .respuesta {
@@ -104,21 +104,34 @@ h2 {
     justify-content: center;
     gap: 12px;
     flex-wrap: wrap;
-    font-size: clamp(20px, 2.2vw, 30px);
+    font-size: clamp(20px, 2.2vw, 28px);
 }
 
-input {
-    width: 150px;
-    padding: 10px;
-    font-size: clamp(22px, 2.5vw, 32px);
+.campos-fraccion {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.campos-fraccion input {
+    width: 100px;
+    padding: 8px;
+    font-size: 25px;
     text-align: center;
     border: 2px solid #8095ad;
-    border-radius: 10px;
+    border-radius: 9px;
+}
+
+.linea-fraccion {
+    width: 110px;
+    height: 3px;
+    background: #172f50;
 }
 
 button {
     padding: 12px 25px;
-    font-size: clamp(18px, 2vw, 25px);
+    font-size: clamp(18px, 2vw, 24px);
     font-weight: bold;
     border: none;
     border-radius: 10px;
@@ -131,46 +144,81 @@ button:hover {
     background: #0e4f86;
 }
 
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
 #mensaje {
     min-height: 35px;
-    font-size: clamp(22px, 2.5vw, 34px);
+    font-size: clamp(21px, 2.5vw, 32px);
     font-weight: bold;
-    margin: 3px;
+    margin: 5px;
 }
 
 #resolucion {
     display: none;
     width: 100%;
+    padding: 12px;
+}
+
+.pasos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin: 15px auto;
+    font-size: clamp(22px, 2.8vw, 34px);
+}
+
+.paso {
+    background: white;
+    border-radius: 12px;
+    padding: 15px 20px;
+    width: min(100%, 850px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.paso-titulo {
+    font-size: clamp(17px, 1.8vw, 22px);
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #1769aa;
+}
+
+.explicacion {
+    font-size: clamp(16px, 1.6vw, 20px);
+    margin-top: 10px;
+    color: #52657b;
 }
 
 .resultado-final {
-    font-size: clamp(27px, 3.2vw, 43px);
+    font-size: clamp(28px, 3.2vw, 42px);
     font-weight: bold;
-    margin: 5px;
+    color: #26834a;
+    margin: 12px;
 }
 
 .nueva {
     background: #26834a;
+    margin: 15px;
 }
 
 .nueva:hover {
     background: #176536;
 }
 
-@media (max-height: 650px) {
+@media (max-width: 600px) {
     .contenedor {
-        padding: 6px 15px;
+        padding: 12px;
     }
 
-    .circulos {
-        min-height: 45px;
-        max-height: 95px;
-        gap: 3px;
+    .grupos {
+        gap: 15px;
     }
 
-    .circulo {
-        width: clamp(17px, 2vw, 25px);
-        height: clamp(17px, 2vw, 25px);
+    .paso {
+        padding: 12px 8px;
     }
 }
 </style>
@@ -180,7 +228,7 @@ button:hover {
 
 <div class="contenedor">
 
-    <h1>SUMA Y RESTA NÚMEROS ENTEROS</h1>
+    <h1>MULTIPLICACIÓN Y DIVISIÓN DE FRACCIONES</h1>
 
     <div>
         <h2>Resuelve la siguiente operación:</h2>
@@ -190,38 +238,49 @@ button:hover {
     <div class="grupos">
 
         <div class="grupo">
-            <div class="etiqueta" id="etiqueta1"></div>
-            <div class="circulos" id="circulos1"></div>
+            <div class="etiqueta">Primera fracción</div>
+            <div id="fraccion1"></div>
         </div>
 
         <div class="grupo">
-            <div class="etiqueta" id="etiqueta2"></div>
-            <div class="circulos" id="circulos2"></div>
+            <div class="etiqueta">Segunda fracción</div>
+            <div id="fraccion2"></div>
         </div>
 
     </div>
 
     <div class="respuesta">
-        <label for="respuesta">Tu respuesta:</label>
-        <input type="number" id="respuesta" placeholder="¿?" />
-        <button onclick="comprobar()">Comprobar</button>
+
+        <label>Tu respuesta:</label>
+
+        <div class="campos-fraccion">
+            <input type="number" id="respuestaNumerador"
+                   placeholder="Numerador" step="1">
+
+            <div class="linea-fraccion"></div>
+
+            <input type="number" id="respuestaDenominador"
+                   placeholder="Denominador" step="1">
+        </div>
+
+        <button id="botonResolver" onclick="comprobar()">
+            Resolver
+        </button>
+
     </div>
 
     <div id="mensaje"></div>
 
     <div id="resolucion">
 
-        <h2>Resolución de la operación:</h2>
+        <h2>Resolución paso a paso:</h2>
 
-        <div class="resultado-final" id="resultadoNumerico"></div>
+        <div class="pasos" id="pasos"></div>
 
-        <div class="grupo">
-            <div class="etiqueta">Representación del resultado:</div>
-            <div class="circulos" id="circulosResultado"></div>
-        </div>
+        <div class="resultado-final" id="resultadoFinal"></div>
 
-        <button class="nueva" onclick="nuevaSuma()">
-            Nueva suma o resta
+        <button class="nueva" onclick="nuevaOperacion()">
+            Nueva operación
         </button>
 
     </div>
@@ -229,120 +288,412 @@ button:hover {
 </div>
 
 <script>
+
 let numero1;
+let denominador1;
 let numero2;
-let resultado;
+let denominador2;
+let resultadoNumerador;
+let resultadoDenominador;
+let operacion;
 
-// Escribe un número con su signo
-function formato(n) {
-    return n > 0 ? "+" + n : String(n);
-}
+// Máximo común divisor
+function mcd(a, b) {
+    a = Math.abs(a);
+    b = Math.abs(b);
 
-function mostrarSuma(a, b) {
-    let primerNumero = String(a);
-    let segundoNumero = b < 0
-        ? " - " + Math.abs(b)
-        : " + " + b;
-
-    return primerNumero + segundoNumero;
-}
-   
-// Genera los círculos de un número entero
-function dibujarCirculos(elemento, numero) {
-    elemento.innerHTML = "";
-
-    if (numero === 0) {
-        elemento.innerHTML = '<span class="cero">0 (sin círculos)</span>';
-        return;
+    while (b !== 0) {
+        let resto = a % b;
+        a = b;
+        b = resto;
     }
 
-    const color = numero > 0 ? "rojo" : "azul";
-
-    for (let i = 0; i < Math.abs(numero); i++) {
-        const circulo = document.createElement("div");
-        circulo.className = "circulo " + color;
-        elemento.appendChild(circulo);
-    }
+    return a;
 }
 
-// Crear una nueva suma
-function nuevaSuma() {
-    numero1 = Math.floor(Math.random() * 19) - 9;
-    numero2 = Math.floor(Math.random() * 19) - 9;
+// Crear una fracción visual
+function fraccionHTML(n, d) {
+    return `
+        <span class="fraccion">
+            <span class="numerador">${n}</span>
+            <span class="denominador">${d}</span>
+        </span>
+    `;
+}
 
-    resultado = numero1 + numero2;
+// Simplificar una fracción
+function simplificar(n, d) {
+    const divisor = mcd(n, d);
 
-    document.getElementById("suma").textContent =
-        mostrarSuma(numero1, numero2);
+    n = n / divisor;
+    d = d / divisor;
 
-    document.getElementById("etiqueta1").textContent =
-        "Primer número: " + formato(numero1);
+    if (d < 0) {
+        n = -n;
+        d = -d;
+    }
 
-    document.getElementById("etiqueta2").textContent =
-        "Segundo número: " + formato(numero2);
+    return {
+        numerador: n,
+        denominador: d,
+        divisor: divisor
+    };
+}
 
-    dibujarCirculos(
-        document.getElementById("circulos1"),
-        numero1
+// Generar un número aleatorio entre dos valores
+function aleatorio(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+// Crear una nueva operación
+function nuevaOperacion() {
+
+    numero1 = aleatorio(1, 9);
+    numero2 = aleatorio(1, 9);
+
+    denominador1 = aleatorio(2, 12);
+    denominador2 = aleatorio(2, 12);
+
+    // Garantizar denominadores diferentes
+    while (denominador1 === denominador2) {
+        denominador2 = aleatorio(2, 12);
+    }
+
+    // Elegir multiplicación o división
+    operacion = Math.random() < 0.5 ? "×" : "÷";
+
+    // Calcular el resultado
+    if (operacion === "×") {
+
+        resultadoNumerador = numero1 * numero2;
+        resultadoDenominador = denominador1 * denominador2;
+
+    } else {
+
+        resultadoNumerador = numero1 * denominador2;
+        resultadoDenominador = denominador1 * numero2;
+
+    }
+
+    // Simplificar resultado
+    const resultado = simplificar(
+        resultadoNumerador,
+        resultadoDenominador
     );
 
-    dibujarCirculos(
-        document.getElementById("circulos2"),
-        numero2
-    );
+    resultadoNumerador = resultado.numerador;
+    resultadoDenominador = resultado.denominador;
 
-    document.getElementById("respuesta").value = "";
+    // Mostrar operación
+    document.getElementById("suma").innerHTML =
+        fraccionHTML(numero1, denominador1) +
+        `<span class="operador">${operacion}</span>` +
+        fraccionHTML(numero2, denominador2);
+
+    // Mostrar las fracciones
+    document.getElementById("fraccion1").innerHTML =
+        fraccionHTML(numero1, denominador1);
+
+    document.getElementById("fraccion2").innerHTML =
+        fraccionHTML(numero2, denominador2);
+
+    // Limpiar respuesta
+    document.getElementById("respuestaNumerador").value = "";
+    document.getElementById("respuestaDenominador").value = "";
+
+    document.getElementById("respuestaNumerador").disabled = false;
+    document.getElementById("respuestaDenominador").disabled = false;
+
     document.getElementById("mensaje").textContent = "";
     document.getElementById("resolucion").style.display = "none";
-    document.getElementById("respuesta").disabled = false;
 
-    document.querySelector("button[onclick='comprobar()']").disabled = false;
+    document.getElementById("botonResolver").disabled = false;
 }
 
 // Comprobar la respuesta
 function comprobar() {
-    const campo = document.getElementById("respuesta");
-    const valor = campo.value.trim();
 
-    if (valor === "" || !Number.isInteger(Number(valor))) {
-        document.getElementById("mensaje").textContent =
-            "Introduce un número entero.";
-        document.getElementById("mensaje").style.color = "#b36b00";
+    const campoN = document.getElementById("respuestaNumerador");
+    const campoD = document.getElementById("respuestaDenominador");
+
+    const valorN = campoN.value.trim();
+    const valorD = campoD.value.trim();
+
+    const mensaje = document.getElementById("mensaje");
+
+    if (
+        valorN === "" ||
+        valorD === "" ||
+        !Number.isInteger(Number(valorN)) ||
+        !Number.isInteger(Number(valorD)) ||
+        Number(valorD) === 0
+    ) {
+
+        mensaje.textContent =
+            "Introduce un numerador y un denominador válidos.";
+
+        mensaje.style.color = "#b36b00";
         return;
     }
 
-    const respuestaAlumno = Number(valor);
-    const mensaje = document.getElementById("mensaje");
+    const respuestaN = Number(valorN);
+    const respuestaD = Number(valorD);
 
-    if (respuestaAlumno === resultado) {
-        mensaje.textContent = "¡Correcto!";
+    // Comparar fracciones equivalentes mediante productos cruzados
+    const esCorrecta =
+        respuestaN * resultadoDenominador ===
+        resultadoNumerador * respuestaD;
+
+    if (esCorrecta) {
+
+        mensaje.textContent = "¡Correcto! Muy bien.";
         mensaje.style.color = "#26834a";
+
     } else {
-        mensaje.textContent =
-            "No es correcto. La solución es " + resultado + ".";
+
+        mensaje.textContent = "La respuesta no es correcta. Observa la resolución.";
         mensaje.style.color = "#c62828";
+
     }
 
-    // Mostrar la resolución numérica
-    document.getElementById("resultadoNumerico").textContent =
-        "(" + formato(numero1) + ") + (" +
-        formato(numero2) + ") = " + formato(resultado);
+    mostrarResolucion();
 
-    // Mostrar los círculos del resultado
-    dibujarCirculos(
-        document.getElementById("circulosResultado"),
-        resultado
-    );
+    campoN.disabled = true;
+    campoD.disabled = true;
+
+    document.getElementById("botonResolver").disabled = true;
+}
+
+// Mostrar resolución paso a paso
+function mostrarResolucion() {
+
+    const pasos = document.getElementById("pasos");
+
+    let html = "";
+
+    if (operacion === "×") {
+
+        // PASO 1: Multiplicar numeradores y denominadores
+        const n = numero1 * numero2;
+        const d = denominador1 * denominador2;
+
+        html += `
+            <div class="paso">
+
+                <div class="paso-titulo">
+                    PASO 1. Multiplicamos los numeradores entre sí
+                    y los denominadores entre sí.
+                </div>
+
+                ${fraccionHTML(numero1, denominador1)}
+                ×
+                ${fraccionHTML(numero2, denominador2)}
+
+                =
+
+                ${fraccionHTML(
+                    numero1 + " × " + numero2,
+                    denominador1 + " × " + denominador2
+                )}
+
+                =
+
+                ${fraccionHTML(n, d)}
+
+                <div class="explicacion">
+                    Multiplicamos ${numero1} × ${numero2} = ${n}
+                    y ${denominador1} × ${denominador2} = ${d}.
+                </div>
+
+            </div>
+        `;
+
+        // PASO 2: Simplificar
+        const simplificada = simplificar(n, d);
+
+        if (simplificada.divisor > 1) {
+
+            html += `
+                <div class="paso">
+
+                    <div class="paso-titulo">
+                        PASO 2. Simplificamos la fracción.
+                    </div>
+
+                    ${fraccionHTML(n, d)}
+                    =
+
+                    ${fraccionHTML(
+                        n + " ÷ " + simplificada.divisor,
+                        d + " ÷ " + simplificada.divisor
+                    )}
+
+                    =
+
+                    ${fraccionHTML(
+                        simplificada.numerador,
+                        simplificada.denominador
+                    )}
+
+                    <div class="explicacion">
+                        Dividimos el numerador y el denominador
+                        por su máximo común divisor:
+                        ${simplificada.divisor}.
+                    </div>
+
+                </div>
+            `;
+
+        } else {
+
+            html += `
+                <div class="paso">
+
+                    <div class="paso-titulo">
+                        PASO 2. Comprobamos la simplificación.
+                    </div>
+
+                    La fracción ya es irreducible.
+
+                </div>
+            `;
+        }
+
+    } else {
+
+        // PASO 1: Invertir la segunda fracción
+        html += `
+            <div class="paso">
+
+                <div class="paso-titulo">
+                    PASO 1. Convertimos la división en multiplicación.
+                </div>
+
+                ${fraccionHTML(numero1, denominador1)}
+                ÷
+                ${fraccionHTML(numero2, denominador2)}
+
+                =
+
+                ${fraccionHTML(numero1, denominador1)}
+                ×
+                ${fraccionHTML(denominador2, numero2)}
+
+                <div class="explicacion">
+                    Para dividir fracciones, mantenemos la primera
+                    fracción e invertimos la segunda.
+                </div>
+
+            </div>
+        `;
+
+        // PASO 2: Multiplicar
+        const n = numero1 * denominador2;
+        const d = denominador1 * numero2;
+
+        html += `
+            <div class="paso">
+
+                <div class="paso-titulo">
+                    PASO 2. Multiplicamos los numeradores
+                    y los denominadores.
+                </div>
+
+                ${fraccionHTML(numero1, denominador1)}
+                ×
+                ${fraccionHTML(denominador2, numero2)}
+
+                =
+
+                ${fraccionHTML(
+                    numero1 + " × " + denominador2,
+                    denominador1 + " × " + numero2
+                )}
+
+                =
+
+                ${fraccionHTML(n, d)}
+
+                <div class="explicacion">
+                    Multiplicamos ${numero1} × ${denominador2} = ${n}
+                    y ${denominador1} × ${numero2} = ${d}.
+                </div>
+
+            </div>
+        `;
+
+        // PASO 3: Simplificar
+        const simplificada = simplificar(n, d);
+
+        if (simplificada.divisor > 1) {
+
+            html += `
+                <div class="paso">
+
+                    <div class="paso-titulo">
+                        PASO 3. Simplificamos la fracción.
+                    </div>
+
+                    ${fraccionHTML(n, d)}
+                    =
+
+                    ${fraccionHTML(
+                        n + " ÷ " + simplificada.divisor,
+                        d + " ÷ " + simplificada.divisor
+                    )}
+
+                    =
+
+                    ${fraccionHTML(
+                        simplificada.numerador,
+                        simplificada.denominador
+                    )}
+
+                    <div class="explicacion">
+                        Dividimos el numerador y el denominador
+                        por su máximo común divisor:
+                        ${simplificada.divisor}.
+                    </div>
+
+                </div>
+            `;
+
+        } else {
+
+            html += `
+                <div class="paso">
+
+                    <div class="paso-titulo">
+                        PASO 3. Comprobamos la simplificación.
+                    </div>
+
+                    La fracción ya es irreducible.
+
+                </div>
+            `;
+        }
+    }
+
+    pasos.innerHTML = html;
+
+    document.getElementById("resultadoFinal").innerHTML =
+        "Resultado: " +
+        fraccionHTML(resultadoNumerador, resultadoDenominador);
 
     document.getElementById("resolucion").style.display = "block";
 
-    campo.disabled = true;
-    document.querySelector("button[onclick='comprobar()']").disabled = true;
+    // Desplazarse hasta la resolución
+    document.getElementById("resolucion").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 }
 
 // Iniciar el programa
-nuevaSuma();
+nuevaOperacion();
+
 </script>
 
 </body>
 </html>
+
