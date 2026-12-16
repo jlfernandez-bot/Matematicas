@@ -6,7 +6,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Multiplicación y división de fracciones</title>
 
+<div class="seleccion-operacion">
+
+    <h2>¿Qué operación quieres practicar?</h2>
+
+    <div class="botones-operacion">
+
+        <button class="tipo" onclick="seleccionarOperacion('×', this)">
+            Multiplicación ×
+        </button>
+
+        <button class="tipo" onclick="seleccionarOperacion('÷', this)">
+            División ÷
+        </button>
+
+        <button class="tipo seleccionado" onclick="seleccionarOperacion('aleatorio', this)">
+            Aleatorio
+        </button>
+
+    </div>
+
+</div>
+    
 <style>
+.seleccion-operacion {
+    width: 100%;
+    text-align: center;
+}
+
+.botones-operacion {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 12px;
+}
+
+.tipo {
+    background: #8095ad;
+    padding: 10px 20px;
+}
+
+.tipo:hover {
+    background: #526b87;
+}
+
+.tipo.seleccionado {
+    background: #1769aa;
+    outline: 3px solid #9bc9ef;
+}    
 * {
     box-sizing: border-box;
 }
@@ -296,7 +344,23 @@ let denominador2;
 let resultadoNumerador;
 let resultadoDenominador;
 let operacion;
+let tipoSeleccionado = "aleatorio";
 
+// Seleccionar el tipo de operación
+function seleccionarOperacion(tipo, boton) {
+
+    tipoSeleccionado = tipo;
+
+    document.querySelectorAll(".tipo").forEach(b => {
+        b.classList.remove("seleccionado");
+    });
+
+    boton.classList.add("seleccionado");
+
+    // Generar una operación del tipo seleccionado
+    nuevaOperacion();
+}
+    
 // Máximo común divisor
 function mcd(a, b) {
     a = Math.abs(a);
@@ -359,8 +423,16 @@ function nuevaOperacion() {
         denominador2 = aleatorio(2, 12);
     }
 
-    // Elegir multiplicación o división
+    // Elegir el tipo de operación
+if (tipoSeleccionado === "aleatorio") {
+
     operacion = Math.random() < 0.5 ? "×" : "÷";
+
+} else {
+
+    operacion = tipoSeleccionado;
+
+}
 
     // Calcular el resultado
     if (operacion === "×") {
