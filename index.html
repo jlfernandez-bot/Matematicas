@@ -12,11 +12,11 @@
 
     <div class="botones-operacion">
 
-        <button class="tipo" onclick="seleccionarOperacion('×', this)">
+        <button class="tipo" onclick="seleccionarOperacion('·', this)">
             Multiplicación ×
         </button>
 
-        <button class="tipo" onclick="seleccionarOperacion('÷', this)">
+        <button class="tipo" onclick="seleccionarOperacion(':', this)">
             División ÷
         </button>
 
@@ -426,7 +426,7 @@ function nuevaOperacion() {
     // Elegir el tipo de operación
 if (tipoSeleccionado === "aleatorio") {
 
-    operacion = Math.random() < 0.5 ? "×" : "÷";
+    operacion = Math.random() < 0.5 ? "·" : ":";
 
 } else {
 
@@ -435,7 +435,7 @@ if (tipoSeleccionado === "aleatorio") {
 }
 
     // Calcular el resultado
-    if (operacion === "×") {
+    if (operacion === "·") {
 
         resultadoNumerador = numero1 * numero2;
         resultadoDenominador = denominador1 * denominador2;
