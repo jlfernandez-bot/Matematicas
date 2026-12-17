@@ -13,11 +13,11 @@
     <div class="botones-operacion">
 
         <button class="tipo" onclick="seleccionarOperacion('·', this)">
-            Multiplicación ×
+            Multiplicación ·
         </button>
 
         <button class="tipo" onclick="seleccionarOperacion(':', this)">
-            División ÷
+            División :
         </button>
 
         <button class="tipo seleccionado" onclick="seleccionarOperacion('aleatorio', this)">
@@ -543,7 +543,7 @@ function mostrarResolucion() {
 
     let html = "";
 
-    if (operacion === "×") {
+    if (operacion === "·") {
 
         // PASO 1: Multiplicar numeradores y denominadores
         const n = numero1 * numero2;
@@ -564,8 +564,8 @@ function mostrarResolucion() {
                 =
 
                 ${fraccionHTML(
-                    numero1 + " × " + numero2,
-                    denominador1 + " × " + denominador2
+                    numero1 + " · " + numero2,
+                    denominador1 + " · " + denominador2
                 )}
 
                 =
@@ -596,8 +596,8 @@ function mostrarResolucion() {
                     =
 
                     ${fraccionHTML(
-                        n + " ÷ " + simplificada.divisor,
-                        d + " ÷ " + simplificada.divisor
+                        n + " : " + simplificada.divisor,
+                        d + " : " + simplificada.divisor
                     )}
 
                     =
@@ -678,8 +678,8 @@ function mostrarResolucion() {
                 =
 
                 ${fraccionHTML(
-                    numero1 + " × " + denominador2,
-                    denominador1 + " × " + numero2
+                    numero1 + " · " + denominador2,
+                    denominador1 + " · " + numero2
                 )}
 
                 =
@@ -710,8 +710,8 @@ function mostrarResolucion() {
                     =
 
                     ${fraccionHTML(
-                        n + " ÷ " + simplificada.divisor,
-                        d + " ÷ " + simplificada.divisor
+                        n + " : " + simplificada.divisor,
+                        d + " : " + simplificada.divisor
                     )}
 
                     =
